@@ -10,3 +10,23 @@ footer{padding:32px 10%;display:flex;justify-content:space-between;align-items:c
 @media(max-width:900px){.navbar{padding:0 5%}.section{padding:80px 6%}.hero{padding-left:8%;padding-right:8%}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-note{right:6%}.add-section{gap:35px}}
 @media(max-width:650px){.navbar{height:68px}.menu-toggle{display:block;margin-left:auto;margin-right:12px}.nav-actions{gap:9px}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--surface);padding:20px 7%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:20px}.nav-links.open{display:flex}.nav-btn{padding:10px 12px;font-size:10px}.hero{padding:85px 7% 60px;min-height:620px}h1{font-size:clamp(55px,13vw,76px);letter-spacing:-3px}.hero-copy{font-size:14px}.hero-note{position:relative;right:auto;bottom:auto;display:inline-flex;margin-top:40px;transform:none}.hero-proof{margin-top:48px}.section{padding:75px 6%}.section-heading,.compact{align-items:flex-start;flex-direction:column}.opportunity-count{text-align:left;display:flex;align-items:baseline;gap:8px}.toolbar{flex-wrap:wrap}.search-wrap{flex-basis:100%}.toolbar select{flex:1}.cards,.steps{grid-template-columns:1fr}.add-section{grid-template-columns:1fr;gap:30px}.skill-form{padding:21px}footer{flex-direction:column;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* SkillLoop account and authentication styles */
+.account-section{background:var(--bg);display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.account-intro h2{font-size:clamp(38px,5vw,58px);line-height:1.08;letter-spacing:-2.5px;margin-top:15px}
+.account-status{margin-top:28px;padding:14px 16px;border:1px solid var(--border);border-radius:11px;color:var(--muted);font-size:12px;line-height:1.7;background:var(--surface)}
+.account-status.signed-in{border-color:var(--accent);color:var(--accent)}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:28px;box-shadow:var(--shadow)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:25px;padding:5px;background:var(--bg);border-radius:10px}
+.auth-tab{border:0;background:transparent;color:var(--muted);padding:11px;border-radius:7px;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.auth-tab.active{background:var(--accent);color:var(--accent-ink)}
+.auth-form{display:grid;gap:14px}.auth-form[hidden],.auth-card[hidden]{display:none}
+.auth-form label{display:grid;gap:7px;font-size:11px;color:var(--muted)}
+.auth-form input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:13px;font:12px 'DM Sans',sans-serif}
+.auth-form input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.auth-message{min-height:16px;margin-top:15px;font-size:11px;line-height:1.7;color:var(--muted)}
+.auth-message.success{color:var(--accent)}.auth-message.error{color:#ff8c8c}
+.logout-btn{margin-top:12px}
+button:disabled{opacity:.6;cursor:wait}
+@media(max-width:900px){.account-section{gap:35px}}
+@media(max-width:650px){.account-section{grid-template-columns:1fr;gap:28px}.auth-card{padding:21px}}

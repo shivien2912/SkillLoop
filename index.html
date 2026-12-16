@@ -10,90 +10,76 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <nav class="navbar">
-    <a href="#" class="logo" aria-label="SkillLoop home">skill<span>loop.</span></a>
+    <a href="#home" class="logo" aria-label="SkillLoop home">skill<span>loop.</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
-      <a href="#explore">Explore</a>
-      <a href="#how">How it works</a>
-      <a href="#add">Share a skill</a>
+      <a href="#explore">Explore</a><a href="#how">How it works</a><a href="#add">Share a skill</a><a href="#account">Account</a>
     </div>
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Switch theme">☼</button>
-      <a href="#add" class="nav-btn">Join the loop <span>↗</span></a>
+      <a href="#account" class="nav-btn" id="navAccountBtn">Join the loop <span>↗</span></a>
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero" id="home">
     <div class="hero-glow"></div>
     <div class="hero-content">
       <div class="hero-tag"><span class="pulse"></span> YOUR CAMPUS. YOUR COMMUNITY.</div>
       <h1>Trade skills.<br><span>Build futures.</span></h1>
       <p class="hero-copy">Your next learning partner could be sitting in the next classroom. Share what you know, learn what you don't.</p>
-      <div class="hero-actions">
-        <a href="#explore" class="primary-btn">Find your match <span>↗</span></a>
-        <a href="#how" class="text-link">See how it works <span>↓</span></a>
-      </div>
-      <div class="hero-proof">
-        <div class="proof-avatars"><span>AS</span><span>MS</span><span>RV</span><span>+</span></div>
-        <p><strong>Learn from each other.</strong><br><small>One skill exchange at a time.</small></p>
-      </div>
+      <div class="hero-actions"><a href="#explore" class="primary-btn">Find your match <span>↗</span></a><a href="#how" class="text-link">See how it works <span>↓</span></a></div>
+      <div class="hero-proof"><div class="proof-avatars"><span>AS</span><span>MS</span><span>RV</span><span>+</span></div><p><strong>Learn from each other.</strong><br><small>One skill exchange at a time.</small></p></div>
     </div>
-    <div class="hero-note">
-      <span class="note-icon">✳</span>
-      <div><strong>Knowledge goes both ways.</strong><small>Give a little. Gain a lot.</small></div>
-    </div>
+    <div class="hero-note"><span class="note-icon">✳</span><div><strong>Knowledge goes both ways.</strong><small>Give a little. Gain a lot.</small></div></div>
   </header>
 
   <main>
+    <section class="section account-section" id="account">
+      <div class="account-intro"><span class="eyebrow">YOUR SKILLLOOP ACCOUNT</span><h2>One account.<br><span>More possibilities.</span></h2><p class="section-copy">Create your student account or log in to continue your skill exchange journey.</p>
+        <div class="account-status" id="accountStatus" aria-live="polite">Checking your account...</div>
+        <button class="outline-btn logout-btn" id="logoutBtn" type="button" hidden>Log out</button>
+      </div>
+      <div class="auth-card" id="authCard">
+        <div class="auth-tabs"><button type="button" class="auth-tab active" id="showLogin">Log in</button><button type="button" class="auth-tab" id="showRegister">Create account</button></div>
+        <form id="loginForm" class="auth-form">
+          <div class="form-heading"><span class="eyebrow">WELCOME BACK</span><h3>Log in to SkillLoop</h3></div>
+          <label>Email address<input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password" required minlength="6"></label>
+          <button class="primary-btn submit-btn" type="submit" id="loginBtn">Log in <span>↗</span></button>
+        </form>
+        <form id="registerForm" class="auth-form" hidden>
+          <div class="form-heading"><span class="eyebrow">GET STARTED</span><h3>Create your account</h3></div>
+          <label>Full name<input id="registerName" type="text" placeholder="e.g. Shivien Rawat" autocomplete="name" maxlength="60" required></label>
+          <label>Email address<input id="registerEmail" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Create password<input id="registerPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required></label>
+          <button class="primary-btn submit-btn" type="submit" id="registerBtn">Create account <span>↗</span></button>
+        </form>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section class="section explore" id="explore">
-      <div class="section-heading">
-        <div><span class="eyebrow">THE SKILL EXCHANGE</span><h2>Find your <span>people.</span></h2>
-          <p class="section-copy">Explore what students can teach — and what they’re excited to learn.</p></div>
-        <div class="opportunity-count"><strong id="count">0</strong><span>open listings</span></div>
-      </div>
-      <div class="toolbar">
-        <label class="search-wrap"><span>⌕</span><input type="search" id="search" placeholder="Search a skill, student or interest..." aria-label="Search listings"></label>
-        <select id="filter" aria-label="Filter by category">
-          <option value="All">All categories</option><option>Technology</option><option>Design</option><option>Business</option><option>Creative</option>
-        </select>
-        <button id="savedBtn" class="outline-btn">♡ Saved <span id="savedCount">0</span></button>
-      </div>
-      <div class="match-hint"><span>✦</span> Listings with a two-way skill fit are marked as a potential match.</div>
-      <div class="cards" id="cards" aria-live="polite"></div>
+      <div class="section-heading"><div><span class="eyebrow">THE SKILL EXCHANGE</span><h2>Find your <span>people.</span></h2><p class="section-copy">Explore what students can teach — and what they’re excited to learn.</p></div><div class="opportunity-count"><strong id="count">0</strong><span>open listings</span></div></div>
+      <div class="toolbar"><label class="search-wrap"><span>⌕</span><input type="search" id="search" placeholder="Search a skill, student or interest..." aria-label="Search listings"></label><select id="filter" aria-label="Filter by category"><option value="All">All categories</option><option>Technology</option><option>Design</option><option>Business</option><option>Creative</option></select><button id="savedBtn" class="outline-btn" type="button">♡ Saved <span id="savedCount">0</span></button></div>
+      <div class="match-hint"><span>✦</span> Listings with a two-way skill fit are marked as a potential match.</div><div class="cards" id="cards" aria-live="polite"></div>
     </section>
 
-    <section class="section how" id="how">
-      <div class="section-heading compact">
-        <div><span class="eyebrow">GOOD THINGS HAPPEN WHEN WE SHARE</span><h2>Three steps.<br><span>More possibilities.</span></h2></div>
-        <p class="section-copy">No complicated courses or expensive subscriptions. Just students helping students move forward.</p>
-      </div>
-      <div class="steps">
-        <article class="step-card"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Find someone who knows the skill you want to learn.</p></article>
-        <article class="step-card featured"><span class="step-number">02</span><div class="step-icon">⇄</div><h3>Exchange</h3><p>Offer your knowledge in return. Both people bring something valuable.</p></article>
-        <article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Grow</h3><p>Connect, practise and build something better together.</p></article>
-      </div>
+    <section class="section how" id="how"><div class="section-heading compact"><div><span class="eyebrow">GOOD THINGS HAPPEN WHEN WE SHARE</span><h2>Three steps.<br><span>More possibilities.</span></h2></div><p class="section-copy">No complicated courses or expensive subscriptions. Just students helping students move forward.</p></div>
+      <div class="steps"><article class="step-card"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Find someone who knows the skill you want to learn.</p></article><article class="step-card featured"><span class="step-number">02</span><div class="step-icon">⇄</div><h3>Exchange</h3><p>Offer your knowledge in return. Both people bring something valuable.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Grow</h3><p>Connect, practise and build something better together.</p></article></div>
     </section>
 
-    <section class="section add-section" id="add">
-      <div class="add-copy"><span class="eyebrow">YOUR KNOWLEDGE HAS VALUE</span><h2>Teach one thing.<br><span>Learn another.</span></h2><p>Put your skills out there. Someone in your community is looking for exactly what you know.</p>
-        <div class="add-benefit"><span>✦</span> Your listing is saved in this browser for this demo.</div>
-      </div>
-      <form id="skillForm" class="skill-form">
-        <div class="form-heading"><span class="eyebrow">CREATE A LISTING</span><h3>Start your exchange</h3></div>
-        <label>Your name<input id="person" placeholder="e.g. Shivien Rawat" required maxlength="40"></label>
-        <label>I can teach<input id="skill" placeholder="e.g. Front-end development" required maxlength="50"></label>
-        <label>I want to learn<input id="wanted" placeholder="e.g. Video editing" required maxlength="50"></label>
-        <label>Category<select id="category" required><option value="">Choose a category</option><option>Technology</option><option>Design</option><option>Business</option><option>Creative</option></select></label>
-        <button class="primary-btn submit-btn" type="submit">Publish my listing <span>↗</span></button>
-        <p id="formMessage" class="form-message" aria-live="polite"></p>
-      </form>
+    <section class="section add-section" id="add"><div class="add-copy"><span class="eyebrow">YOUR KNOWLEDGE HAS VALUE</span><h2>Teach one thing.<br><span>Learn another.</span></h2><p>Put your skills out there. Someone in your community is looking for exactly what you know.</p><div class="add-benefit"><span>✦</span> Your listing is saved in this browser for this demo.</div></div>
+      <form id="skillForm" class="skill-form"><div class="form-heading"><span class="eyebrow">CREATE A LISTING</span><h3>Start your exchange</h3></div><label>Your name<input id="person" placeholder="e.g. Shivien Rawat" required maxlength="40"></label><label>I can teach<input id="skill" placeholder="e.g. Front-end development" required maxlength="50"></label><label>I want to learn<input id="wanted" placeholder="e.g. Video editing" required maxlength="50"></label><label>Category<select id="category" required><option value="">Choose a category</option><option>Technology</option><option>Design</option><option>Business</option><option>Creative</option></select></label><button class="primary-btn submit-btn" type="submit">Publish my listing <span>↗</span></button><p id="formMessage" class="form-message" aria-live="polite"></p></form>
     </section>
   </main>
+  <footer><a href="#home" class="logo">skill<span>loop.</span></a><p>Built for curious minds. Made for collaboration.</p><small>© 2026 SkillLoop · Student project</small></footer>
 
-  <footer><a href="#" class="logo">skill<span>loop.</span></a><p>Built for curious minds. Made for collaboration.</p><small>© 2026 SkillLoop · Student project</small></footer>
+  <!-- Load the Supabase library, then its configuration, then the app logic. Keep this order. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
