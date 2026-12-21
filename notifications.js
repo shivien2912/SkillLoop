@@ -431,9 +431,9 @@
       return;
     }
 
-    await stopRealtime();
-
+    // Set this before any await, so a second login event sees the same user.
     currentUser = user || null;
+    await stopRealtime();
     notifications = [];
     updateCount();
 
@@ -451,6 +451,9 @@
     }
 
     await loadNotifications();
+
+    // The user may have changed, or a channel started, while loading.
+    if (!currentUser || currentUser.id !== user.id || notificationChannel) return;
 
     notificationChannel = supabase
       .channel(`skillloop-notifications-${currentUser.id}`)

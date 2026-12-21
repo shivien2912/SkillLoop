@@ -39,6 +39,7 @@ function escapeHTML(value) {
 }
 
 // Saved profile skills of the logged-in student.
+let loadedProfileId = null;
 let profileTeachSkills = [];
 let profileLearnSkills = [];
 
@@ -368,7 +369,7 @@ receivedRequestsEl?.addEventListener("click", event => {
   }
 });
 
-$("refreshRequestsBtn")?.addEventListener("click", loadExchangeRequests);
+$("refreshRequestsBtn")?.addEventListener("click", () => loadExchangeRequests());
 
 // SEARCH, FILTER AND SAVED LISTINGS
 
@@ -594,7 +595,11 @@ function displayUser(user) {
     const displayName = user.user_metadata?.full_name || user.email || "Student";
 
     profileSection.hidden = false;
-    loadStudentProfile(user);
+    // Login events repeat (for example on returning to the tab), so load only once per user.
+    if (loadedProfileId !== user.id) {
+      loadedProfileId = user.id;
+      loadStudentProfile(user);
+    }
     loadExchangeRequests();
 
     accountStatus.textContent = `Welcome, ${displayName}! Your SkillLoop account is active.`;
@@ -605,6 +610,7 @@ function displayUser(user) {
 
   } else {
     profileSection.hidden = true;
+    loadedProfileId = null;
     profileForm.reset();
 
     if (receivedRequestsEl) {
@@ -839,6 +845,7 @@ async function loadStudentProfile(user) {
     profileMessage.className = "profile-message";
 
   } catch (error) {
+    loadedProfileId = null;
     profileMessage.textContent = `Could not load profile: ${error.message}`;
     profileMessage.className = "profile-message error";
   }
@@ -912,6 +919,7 @@ let activeChatPartnerId = null;
 let activeChatPartnerName = "Student";
 let chatRealtimeChannel = null;
 let chatOverviewChannel = null;
+let chatOverviewUserId = null;
 let chatContactsCache = [];
 
 function chatNotice(message, type = "") {
@@ -1215,6 +1223,10 @@ $("refreshChatBtn")?.addEventListener("click", async () => {
 
 function startChatOverviewRealtime() {
   if (!authClient || !activeUser) return;
+
+  // Already listening for this user.
+  if (chatOverviewChannel && chatOverviewUserId === activeUser.id) return;
+  chatOverviewUserId = activeUser.id;
 
   if (chatOverviewChannel) {
     authClient.removeChannel(chatOverviewChannel);
