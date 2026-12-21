@@ -1,3 +1,4 @@
+
 const storageKey = "skillloop-listings";
 const savedKey = "skillloop-saved";
 const themeKey = "skillloop-theme";
@@ -37,12 +38,26 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function isPotentialMatch(person) {
-  return skills.some(other =>
-    other.id !== person.id &&
-    normalize(other.teach) === normalize(person.learn) &&
-    normalize(other.learn) === normalize(person.teach)
+// Saved profile skills of the logged-in student.
+let profileTeachSkills = [];
+let profileLearnSkills = [];
+
+function skillSet(values) {
+  return new Set(
+    values.flatMap(value => String(value || "").split(",")).map(normalize).filter(Boolean)
   );
+}
+
+// A match means: they teach something I want, and they want something I teach.
+function isPotentialMatch(person) {
+  if (!activeUser || person.userId === activeUser.id) return false;
+
+  const mine = skills.filter(item => item.userId === activeUser.id);
+  const iTeach = skillSet([...profileTeachSkills, ...mine.map(item => item.teach)]);
+  const iLearn = skillSet([...profileLearnSkills, ...mine.map(item => item.learn)]);
+
+  return [...skillSet([person.teach])].some(skill => iLearn.has(skill)) &&
+    [...skillSet([person.learn])].some(skill => iTeach.has(skill));
 }
 
 function renderSkills() {
@@ -63,10 +78,12 @@ function renderSkills() {
   });
 
   count.textContent = results.length;
-  savedCount.textContent = saved.length;
+  $("savedCount").textContent = saved.length;
 
   if (!results.length) {
-    cards.innerHTML = '<div class="empty">No shared listings yet. Be the first student to publish a skill exchange.</div>';
+    cards.innerHTML = skills.length
+      ? '<div class="empty">No listings match your search or filters.</div>'
+      : '<div class="empty">No shared listings yet. Be the first student to publish a skill exchange.</div>';
     return;
   }
 
@@ -602,6 +619,9 @@ function displayUser(user) {
     if (sentRequestCount) sentRequestCount.textContent = "0";
 
     window.skillLoopOutgoingRequests = [];
+    profileTeachSkills = [];
+    profileLearnSkills = [];
+    if (skills.length) renderSkills();
     updateProfilePreview();
 
     accountStatus.textContent = "You are not logged in yet.";
@@ -799,6 +819,9 @@ async function loadStudentProfile(user) {
     if (error) throw error;
 
     const profile = data || {};
+    profileTeachSkills = profile.teach_skills || [];
+    profileLearnSkills = profile.learn_skills || [];
+    if (skills.length) renderSkills();
     $("profileName").value = profile.full_name || user.user_metadata?.full_name || "";
     $("profileCollege").value = profile.college || "";
     $("profileBio").value = profile.bio || "";
@@ -853,6 +876,10 @@ profileForm.addEventListener("submit", async event => {
       .upsert(profileData, { onConflict: "id" });
 
     if (error) throw error;
+
+    profileTeachSkills = profileData.teach_skills;
+    profileLearnSkills = profileData.learn_skills;
+    if (skills.length) renderSkills();
 
     profileMessage.textContent = "Profile saved successfully! Your details are stored in Supabase.";
     profileMessage.className = "profile-message success";
