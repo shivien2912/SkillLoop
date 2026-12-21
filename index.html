@@ -204,6 +204,8 @@
           <button class="primary-btn submit-btn" type="submit" id="loginBtn">
             Log in <span>↗</span>
           </button>
+        
+          <button type="button" class="text-link" id="forgotBtn" style="background:none;border:0;cursor:pointer;justify-self:center">Forgot password?</button>
         </form>
 
         <form id="registerForm" class="auth-form" hidden>
@@ -224,7 +226,7 @@
 
           <label>
             Create password
-            <input id="registerPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+            <input id="registerPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
           </label>
 
           <button class="primary-btn submit-btn" type="submit" id="registerBtn">
@@ -234,6 +236,19 @@
 
         <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
       </div>
+    
+      <form id="newPasswordForm" class="auth-form auth-card" hidden>
+        <div class="form-heading">
+          <span class="eyebrow">RESET PASSWORD</span>
+          <h3>Choose a new password</h3>
+        </div>
+        <label>
+          New password
+          <input id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+        </label>
+        <button class="primary-btn submit-btn" type="submit" id="newPasswordBtn">Save new password</button>
+        <p class="auth-message" id="newPasswordMessage" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <!-- STUDENT DASHBOARD -->

@@ -438,7 +438,9 @@ $("skillForm").addEventListener("submit", async event => {
 
   } catch (error) {
     console.error("Listing publish failed:", error);
-    message.textContent = `Could not publish listing: ${error.message}`;
+    message.textContent = error.code === "23505"
+      ? "You have already published this listing."
+      : `Could not publish listing: ${error.message}`;
     message.className = "form-message error";
 
   } finally {
@@ -506,6 +508,65 @@ function switchAuthTab(tab) {
   showRegister.classList.toggle("active", registering);
   showAuthMessage("");
 }
+
+// FORGOT PASSWORD
+
+$("forgotBtn").addEventListener("click", async () => {
+  const email = $("loginEmail").value.trim();
+
+  if (!authClient || !email || !$("loginEmail").checkValidity()) {
+    showAuthMessage("Type your email address above, then click Forgot password.", "error");
+    return;
+  }
+
+  const button = $("forgotBtn");
+  button.disabled = true;
+  showAuthMessage("Sending reset link...");
+
+  const { error } = await authClient.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+
+  button.disabled = false;
+
+  if (error) {
+    showAuthMessage(error.message, "error");
+  } else {
+    showAuthMessage("If an account exists for that email, a reset link is on its way.", "success");
+  }
+});
+
+// Registered immediately so the event from the email link is not missed.
+authClient?.auth.onAuthStateChange(event => {
+  if (event === "SIGNED_OUT") $("newPasswordForm").hidden = true;
+  if (event !== "PASSWORD_RECOVERY") return;
+  $("newPasswordForm").hidden = false;
+  $("newPasswordForm").scrollIntoView();
+});
+
+if (window.location.hash.includes("error_code=otp_expired")) {
+  showAuthMessage("That reset or verification link has expired. Please request a new one.", "error");
+  $("account").scrollIntoView();
+}
+
+$("newPasswordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("newPasswordBtn");
+  const message = $("newPasswordMessage");
+  button.disabled = true;
+  message.textContent = "Saving...";
+  message.className = "auth-message";
+
+  const { error } = await authClient.auth.updateUser({
+    password: $("newPassword").value
+  });
+
+  button.disabled = false;
+  message.textContent = error ? error.message : "Password changed. You are logged in.";
+  message.className = `auth-message ${error ? "error" : "success"}`;
+  if (!error) event.target.reset();
+});
 
 showLogin.addEventListener("click", () => switchAuthTab("login"));
 showRegister.addEventListener("click", () => switchAuthTab("register"));
