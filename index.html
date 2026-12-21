@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="google-site-verification" content="G1NbEeHCP0A3UHdJLAfrPlB3inid5hKtQhoPtNj83cY" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="SkillLoop helps students exchange skills, find learning partners and grow together.">
@@ -11,7 +12,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -205,7 +205,7 @@
           <button class="primary-btn submit-btn" type="submit" id="loginBtn">
             Log in <span>↗</span>
           </button>
-
+        
           <button type="button" class="text-link" id="forgotBtn" style="background:none;border:0;cursor:pointer;justify-self:center">Forgot password?</button>
         </form>
 
@@ -237,7 +237,7 @@
 
         <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
       </div>
-
+    
       <form id="newPasswordForm" class="auth-form auth-card" hidden>
         <div class="form-heading">
           <span class="eyebrow">RESET PASSWORD</span>
@@ -602,10 +602,7 @@
   </footer>
 
   <!-- SCRIPT ORDER IS IMPORTANT -->
-  <script
-    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"
-    integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7"
-    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
   <script src="script.js"></script>
   <script src="notifications.js"></script>
