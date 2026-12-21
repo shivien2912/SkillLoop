@@ -1,0 +1,271 @@
+/* =========================================================
+   SKILLLOOP — LIGHT THEME: "PAPER & SUN"
+   Load AFTER style.css. Every rule is scoped to the light
+   theme, so dark mode is not affected.
+   Idea: warm paper, ink outlines, sticker-style offset
+   shadows, a sage "campus map", and a butter-yellow highlighter.
+========================================================= */
+
+:root[data-theme="light"],
+:root:not([data-theme]) {
+  /* paper + ink */
+  --bg: #fbf6ea;
+  --surface: #f5edda;
+  --surface-2: #efe4cb;
+  --surface-3: #e6d9bb;
+  --text: #1b1a17;
+  --muted: #5d594f;
+  --border: #d8cba9;
+
+  /* brand terracotta, darkened so text and buttons stay readable */
+  --accent: #b04c1d;
+  --accent-ink: #fffaf1;
+  --success: #b04c1d;
+  --danger: #a33c2b;
+
+  /* new supporting colours */
+  --butter: #f6cf5d;
+  --sage: #d6e6c4;
+  --sage-light: #e8f1d9;
+  --blush: #f7d3c2;
+  --ink: #1b1a17;
+  --paper-white: #fffdf6;
+
+  /* cards that used to be near-black in light mode */
+  --exchange-card-bg: var(--paper-white);
+  --exchange-card-text: var(--ink);
+
+  --shadow: 0 18px 44px rgba(120, 82, 30, .14);
+  --sticker: 6px 6px 0 var(--ink);
+  --sticker-sm: 3px 3px 0 var(--ink);
+}
+
+/* ---------- navigation ---------- */
+:root[data-theme="light"] .navbar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+:root[data-theme="light"] .nav-btn,
+:root[data-theme="light"] .outline-btn {
+  border: 1.5px solid var(--ink);
+  background: var(--paper-white);
+  color: var(--ink);
+  box-shadow: var(--sticker-sm);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+:root[data-theme="light"] .nav-btn:hover,
+:root[data-theme="light"] .outline-btn:hover {
+  background: var(--butter);
+  color: var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+:root[data-theme="light"] .theme-toggle {
+  border: 1.5px solid var(--ink);
+  background: var(--butter);
+  color: var(--ink);
+}
+
+/* ---------- hero ---------- */
+:root[data-theme="light"] .hero {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(27, 26, 23, .16) 1px, transparent 0) 0 0 / 24px 24px,
+    radial-gradient(ellipse at 78% 40%, rgba(246, 207, 93, .5), transparent 52%),
+    var(--bg);
+}
+
+:root[data-theme="light"] .hero-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--ink);
+  font-size: 11px;
+  box-shadow: var(--sticker-sm);
+}
+
+:root[data-theme="light"] .pulse {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(176, 76, 29, .22);
+}
+
+/* highlighter swash behind the second headline line */
+:root[data-theme="light"] .hero h1 span {
+  position: relative;
+  display: inline-block;
+  padding: 0 .08em;
+  color: var(--ink);
+  background: linear-gradient(
+    transparent 58%,
+    var(--butter) 58%,
+    var(--butter) 90%,
+    transparent 90%
+  );
+  transform: rotate(-1deg);
+}
+
+:root[data-theme="light"] .primary-btn {
+  border: 1.5px solid var(--ink);
+}
+
+:root[data-theme="light"] .hero .primary-btn {
+  box-shadow: var(--sticker);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+:root[data-theme="light"] .hero .primary-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+:root[data-theme="light"] .hero .primary-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+:root[data-theme="light"] .hero-proof .proof-avatars span {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+:root[data-theme="light"] .hero-proof .proof-avatars span:nth-child(1) { background: var(--butter); }
+:root[data-theme="light"] .hero-proof .proof-avatars span:nth-child(2) { background: var(--sage); }
+:root[data-theme="light"] .hero-proof .proof-avatars span:nth-child(3) { background: var(--blush); }
+:root[data-theme="light"] .hero-proof .proof-avatars span:nth-child(4) { background: var(--ink); color: var(--paper-white); }
+
+/* ---------- hero illustration: a sunny campus map ---------- */
+:root[data-theme="light"] .hero-visual {
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  background: var(--sage);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+:root[data-theme="light"] .map-background { opacity: 1; }
+:root[data-theme="light"] .map-blocks path { fill: var(--sage-light); }
+:root[data-theme="light"] .map-roads path {
+  stroke: var(--paper-white);
+  stroke-width: 7;
+}
+:root[data-theme="light"] .map-route {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-dasharray: 1 9;
+}
+:root[data-theme="light"] .map-pin {
+  fill: var(--ink);
+  stroke: var(--butter);
+  stroke-width: 4;
+}
+
+:root[data-theme="light"] .student-node {
+  padding-inline: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper-white);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+:root[data-theme="light"] .student-avatar {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  box-shadow: none;
+}
+:root[data-theme="light"] .student-node-a .student-avatar { background: var(--butter); }
+:root[data-theme="light"] .student-node-b .student-avatar { background: var(--blush); }
+
+:root[data-theme="light"] .student-node small {
+  color: var(--accent);
+  font-size: 11px;
+}
+:root[data-theme="light"] .student-node strong {
+  max-width: none;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+:root[data-theme="light"] .exchange-symbol {
+  border: 2px solid var(--ink);
+  box-shadow: var(--sticker-sm);
+}
+
+:root[data-theme="light"] .exchange-status {
+  padding: 6px 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-white);
+  font-size: 11px;
+}
+
+/* ---------- "Swap knowledge" section ---------- */
+:root[data-theme="light"] .skill-exchange-feature {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(27, 26, 23, .10) 1px, transparent 0) 0 0 / 24px 24px,
+    var(--sage-light);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+:root[data-theme="light"] .exchange-example {
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: var(--paper-white);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+:root[data-theme="light"] .exchange-avatar {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  box-shadow: none;
+}
+:root[data-theme="light"] .exchange-person-a .exchange-avatar { background: var(--butter); }
+:root[data-theme="light"] .exchange-person-b .exchange-avatar { background: var(--blush); }
+
+:root[data-theme="light"] .skill-node {
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  box-shadow: var(--sticker-sm);
+}
+:root[data-theme="light"] .skill-node small { color: var(--accent); }
+:root[data-theme="light"] .skill-node strong { color: var(--ink); }
+
+:root[data-theme="light"] .connection-mark {
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- "Three steps" cards ---------- */
+:root[data-theme="light"] .step-card {
+  border: 2px solid var(--ink);
+  box-shadow: var(--sticker);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+:root[data-theme="light"] .step-card:nth-child(1) { background: var(--butter); }
+:root[data-theme="light"] .step-card:nth-child(2) { background: var(--sage); }
+:root[data-theme="light"] .step-card:nth-child(3) { background: var(--blush); }
+:root[data-theme="light"] .step-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+:root[data-theme="light"] .step-card h3,
+:root[data-theme="light"] .step-card p,
+:root[data-theme="light"] .step-number { color: var(--ink); }
+:root[data-theme="light"] .step-card p { opacity: .8; }
+:root[data-theme="light"] .step-icon { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .primary-btn,
+  :root[data-theme="light"] .nav-btn,
+  :root[data-theme="light"] .outline-btn,
+  :root[data-theme="light"] .hero .primary-btn,
+  :root[data-theme="light"] .step-card {
+    transition: none;
+  }
+}
