@@ -2510,3 +2510,15 @@ button:disabled {
     transition: none;
   }
 }
+
+
+/* LOGO IMAGES */
+.logo { display: inline-flex; align-items: center; }
+.logo img { display: block; height: 44px; width: auto; }
+.logo .logo-light { display: none; }
+:root[data-theme="light"] .logo .logo-light { display: block; }
+:root[data-theme="light"] .logo .logo-dark { display: none; }
+footer .logo img { height: 36px; }
+@media (max-width: 520px) {
+  .logo img { height: 32px; }
+}
