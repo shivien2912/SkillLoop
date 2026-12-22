@@ -1,4 +1,3 @@
-
 const storageKey = "skillloop-listings";
 const savedKey = "skillloop-saved";
 const themeKey = "skillloop-theme";
@@ -468,7 +467,7 @@ $("skillForm").addEventListener("submit", async event => {
 
 // THEME AND NAVIGATION
 
-function setTheme(theme) {
+function setTheme(theme, remember = true) {
   document.documentElement.dataset.theme = theme;
   themeToggle.textContent = theme === "light" ? "☾" : "☼";
 
@@ -477,7 +476,7 @@ function setTheme(theme) {
     theme === "light" ? "Switch to dark theme" : "Switch to light theme"
   );
 
-  localStorage.setItem(themeKey, theme);
+  if (remember) localStorage.setItem(themeKey, theme);
 }
 
 themeToggle.addEventListener("click", () => {
@@ -1300,7 +1299,20 @@ displayUser = function (user) {
 
 // START APPLICATION
 
+// Use the visitor's saved choice; otherwise follow their device setting.
+const deviceLightQuery = window.matchMedia("(prefers-color-scheme: light)");
 const storedTheme = localStorage.getItem(themeKey);
-setTheme(storedTheme === "light" ? "light" : "dark");
+
+if (storedTheme === "light" || storedTheme === "dark") {
+  setTheme(storedTheme);
+} else {
+  setTheme(deviceLightQuery.matches ? "light" : "dark", false);
+}
+
+deviceLightQuery.addEventListener("change", event => {
+  if (!localStorage.getItem(themeKey)) {
+    setTheme(event.matches ? "light" : "dark", false);
+  }
+});
 loadSharedListings();
 initializeAuth();
