@@ -2522,3 +2522,54 @@ footer .logo img { height: 36px; }
 @media (max-width: 520px) {
   .logo img { height: 32px; }
 }
+
+/* PAGES (one view at a time, chosen by the address) */
+html[data-view="home"] #account,
+html[data-view="home"] #dashboard,
+html[data-view="home"] #add,
+html[data-view="account"] #home,
+html[data-view="account"] .skill-exchange-feature,
+html[data-view="account"] #dashboard,
+html[data-view="account"] #explore,
+html[data-view="account"] #how,
+html[data-view="account"] #add,
+html[data-view="profile"] #home,
+html[data-view="profile"] .skill-exchange-feature,
+html[data-view="profile"] #account,
+html[data-view="profile"] #explore,
+html[data-view="profile"] #how,
+html[data-view="profile"] #add,
+html[data-view="profile"] #requestsPanel,
+html[data-view="profile"] #chatWorkspace,
+html[data-view="messages"] #home,
+html[data-view="messages"] .skill-exchange-feature,
+html[data-view="messages"] #account,
+html[data-view="messages"] #explore,
+html[data-view="messages"] #how,
+html[data-view="messages"] #add,
+html[data-view="messages"] .profile-heading,
+html[data-view="messages"] .profile-layout,
+html[data-view="share"] #home,
+html[data-view="share"] .skill-exchange-feature,
+html[data-view="share"] #account,
+html[data-view="share"] #dashboard,
+html[data-view="share"] #explore,
+html[data-view="share"] #how {
+  display: none !important;
+}
+
+.nav-links a[aria-current="page"] { color: var(--accent); }
+
+.nav-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 800;
+}

@@ -1,3 +1,4 @@
+
 const storageKey = "skillloop-listings";
 const savedKey = "skillloop-saved";
 const themeKey = "skillloop-theme";
@@ -556,13 +557,15 @@ $("forgotBtn").addEventListener("click", async () => {
 authClient?.auth.onAuthStateChange(event => {
   if (event === "SIGNED_OUT") $("newPasswordForm").hidden = true;
   if (event !== "PASSWORD_RECOVERY") return;
+  location.hash = "account";
+  applyRoute();
   $("newPasswordForm").hidden = false;
   $("newPasswordForm").scrollIntoView();
 });
 
 if (window.location.hash.includes("error_code=otp_expired")) {
   showAuthMessage("That reset or verification link has expired. Please request a new one.", "error");
-  $("account").scrollIntoView();
+  location.hash = "account";
 }
 
 $("newPasswordForm").addEventListener("submit", async event => {
@@ -586,6 +589,48 @@ $("newPasswordForm").addEventListener("submit", async event => {
 
 showLogin.addEventListener("click", () => switchAuthTab("login"));
 showRegister.addEventListener("click", () => switchAuthTab("register"));
+
+// PAGES: each address (#profile, #messages, ...) shows its own view.
+const viewByRoute = {
+  "": "home", home: "home", explore: "home", how: "home",
+  account: "account", profile: "profile", messages: "messages",
+  add: "share", share: "share"
+};
+let authReady = false;
+
+function applyRoute(scroll = true) {
+  const name = decodeURIComponent(location.hash.slice(1));
+  let view = viewByRoute[name] || (name.includes("=") ? "account" : "home");
+
+  if ((view === "profile" || view === "messages") && authReady && !activeUser) {
+    showAuthMessage(`Please log in to open your ${view}.`, "error");
+    location.replace("#account");
+    view = "account";
+  }
+
+  document.documentElement.dataset.view = view;
+
+  if (scroll) {
+    const target = view === "home" ? document.getElementById(name) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    const linkView = viewByRoute[link.getAttribute("href").slice(1)];
+    if (linkView === view && view !== "home") link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+window.addEventListener("hashchange", () => applyRoute());
+
+function updateNavUnread(total) {
+  const badge = $("navMessagesBadge");
+  if (!badge) return;
+  badge.textContent = total > 99 ? "99+" : String(total);
+  badge.hidden = total === 0;
+}
 
 function displayUser(user) {
   activeUser = user || null;
@@ -661,6 +706,7 @@ loginForm.addEventListener("submit", async event => {
     displayUser(data.user);
     showAuthMessage("Login successful. Welcome to SkillLoop!", "success");
     loginForm.reset();
+    location.hash = "explore";
 
   } catch (error) {
     console.error("Login failed:", error);
@@ -1036,6 +1082,7 @@ async function loadChatContacts() {
     });
 
     chatContactsCache = contacts;
+    updateNavUnread(contacts.reduce((sum, person) => sum + (person.unreadCount || 0), 0));
 
     chatContactsEl.innerHTML = contacts.map(person => {
       const latest = person.latestMessage;
@@ -1267,6 +1314,12 @@ const previousDisplayUser = displayUser;
 displayUser = function (user) {
   previousDisplayUser(user);
 
+  authReady = true;
+  $("navMessages").hidden = !user;
+  $("navProfile").hidden = !user;
+  if (!user) updateNavUnread(0);
+  applyRoute(false);
+
   if (user) {
     loadChatContacts();
     startChatOverviewRealtime();
@@ -1316,3 +1369,5 @@ deviceLightQuery.addEventListener("change", event => {
 });
 loadSharedListings();
 initializeAuth();
+
+applyRoute();
